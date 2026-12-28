@@ -1,0 +1,11 @@
+node_modules/
+.build/
+*.mp4
+*.glb
+*.blend
+*.pmx
+*.fbx
+*.vrm
+*.log
+.DS_Store
+Thumbs.db
