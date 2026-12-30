@@ -1,9 +1,14 @@
 ---
 name: anime-pilot-interactive-rooms
-description: 搭建、修改、排查和交付 Anime Pilot / Three.js 角色互动住宅、箱庭探索网页。用于 PilotRooms、Modern House XR、卧室家具与 PBR、鼠标点地寻路、可开门跨房间、自由镜头、服装碰撞和离线 HTML 回归测试。单纯角色查看或录制视频分别使用 anime-pilot-character-viewer 或 anime-pilot-showcase-video。
+description: 适用于 Anime Pilot 的远景植被、HDRI、自然光散射和首次加载优化。搭建、修改、排查和交付 Anime Pilot / Three.js 角色互动住宅、箱庭探索网页。用于 PilotRooms、Modern House XR、卧室家具与 PBR、鼠标点地寻路、可开门跨房间、自由镜头、服装碰撞和离线 HTML 回归测试。单纯角色查看或录制视频分别使用 anime-pilot-character-viewer 或 anime-pilot-showcase-video。
 ---
 
 # Anime Pilot 互动空间
+
+## 住宅环境与启动性能
+
+涉及庭院接缝、植被密度、HDRI、反射、主卧帧率和首次加载时读取[环境优化与诊断](references/environment.md)。沿用项目现有镜头、门、交互锚点和衣物物理，优先修改派生几何和运行时材质。
+
 
 先区分维护现有页面、接入新角色或建筑、修复交互、恢复服务和重新交付。按本次请求选择步骤。仅查询状态时只读检查。
 

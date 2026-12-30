@@ -2,6 +2,11 @@
 
 All notable changes to `anime-pilot-character-skills` will be documented in this file.
 
+## [v1.3.0]
+
+- 总控、互动房间、QA、交付增加住宅环境和性能工作流，覆盖 V69 至 V72 的 HDRI、地形、植被、散射、着色器与反射调度。
+- 新增只读对比检查器，检查 WebGL、机位、截图、冷启动、两组帧率、反射间隔和构建一致性。
+
 ## [v1.2.0] - 2026-12-30
 
 - 提取 V42 交互时序、抓握 IK、衣物与被子约束、局部扫掠、家具接触和网格检测，提供独立 ES 模块与导出命令。

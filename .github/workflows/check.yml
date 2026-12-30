@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/test_install.py
+      - run: python3 tests/test_comparison.py
       - run: node --check skills/anime-pilot-showcase-video/scripts/record_anime_pilot_video.mjs
       - uses: actions/setup-node@v4
         with:

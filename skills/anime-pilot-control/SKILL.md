@@ -1,9 +1,16 @@
 ---
 name: anime-pilot-control
-description: Anime Pilot 总控。用于 Modern House XR、PilotRooms 或其他 Anime Pilot 项目的跨模块开发、从上一版继续、技能清单和任务分配。单项动作、碰撞、录制、验收或回退可直达对应专项。
+description: 适用于 Anime Pilot 的环境升级、首屏性能与版本验收。Anime Pilot 总控。用于 Modern House XR、PilotRooms 或其他 Anime Pilot 项目的跨模块开发、从上一版继续、技能清单和任务分配。单项动作、碰撞、录制、验收或回退可直达对应专项。
 ---
 
 # Anime Pilot 总控
+
+## 环境和性能任务
+
+- 住宅材质、庭院、灯光、首屏和反射优化走 room → qa，需要新入口或回退时再走 release。只复测两个版本走 qa。先读[环境优化与诊断](../anime-pilot-interactive-rooms/references/environment.md)及[对比验收](../anime-pilot-qa/references/performance.md)。
+- 核对用户当前打开的入口、对应构建和指定回退点。已有 V72 工程时检查 stage72/build.py 的实际输入及补丁顺序，保留 atlas.webp、wood.ts 和导入的历史依赖。不要套用旧版构建覆盖新版。V71 → V72 是复测示例。
+- 交接时带上基线、候选、GPU、视角、三时段、冷启动、帧率、反射间隔和失效批次。只维护 Skills 时保留项目文件和外部仓库发布状态。
+
 
 先区分咨询、只读检查、实施和交付。用户点名技能或版本时以其为准。清单和调度由本技能负责，实际工作按专项说明执行。
 

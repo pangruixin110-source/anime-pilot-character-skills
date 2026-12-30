@@ -1,9 +1,14 @@
 ---
 name: anime-pilot-qa
-description: 对 Anime Pilot 互动网页执行实际浏览器测试、动作回归、360 度穿模检查、抓握与床面测量、版本对比。仅检查时不构建或替换发布版本。
+description: 适用于 Anime Pilot 的冷启动、WebGL、同机位对比和不限帧性能验收。对 Anime Pilot 互动网页执行实际浏览器测试、动作回归、360 度穿模检查、抓握与床面测量、版本对比。仅检查时不构建或替换发布版本。
 ---
 
 # 动作验收
+
+## 环境与性能回归
+
+先读[对比验收](references/performance.md)。针对 PilotRooms 结构可运行 scripts/check_comparison.py。着色器编译失败、场景缺失或 WebGL 报错时，废弃同构建的加载与性能数据。
+
 
 在本技能目录运行 python -X utf8 scripts/audit.py --root "<audit-directory>" 读取 V42 格式 留存的两份审计数据。可用 --root 指定另一组包含 v编号/audit.json 的目录，--versions 指定编号。仅支持 V42 的七字段记录。历史数据不能说明当前网页已复测。
 

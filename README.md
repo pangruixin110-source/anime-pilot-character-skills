@@ -1,8 +1,12 @@
-# Anime Pilot Skills · v1.2.0
+# Anime Pilot Skills · v1.3.0
 
 用一个总控管理七个专项技能，支持从人形角色展示、互动房间到动作验收和版本交付。已有项目可直接指定单项技能。保留 v1.0.0 的角色展示和视频录制入口。
 
 仓库提供 Codex 技能、四个 TypeScript 模板、录制工具和只读检查脚本。角色、场景、贴图、动作库、PilotRooms 游戏工程、浏览器测试驱动和私人测试数据均需项目自行提供。新增 V42 派生的 ES 模块，可分别接入动作状态机、双骨 IK、衣物与床面接触、被子和 BVH 检测。
+
+## V72 环境优化与性能验收
+
+从[互动房间](skills/anime-pilot-interactive-rooms/references/environment.md)开始，按[测试说明](skills/anime-pilot-qa/references/performance.md)检查画面和性能。技能包版本与游戏版本分别管理。只读检查器使用 Python 3 和 Pillow，读取已有 PilotRooms 比较数据。浏览器驱动和美术资产由使用方提供。
 
 ## 在新项目中直接使用运行时
 
