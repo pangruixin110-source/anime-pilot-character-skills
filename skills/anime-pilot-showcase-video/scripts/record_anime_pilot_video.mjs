@@ -3,8 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const PUPPETEER_PATH = "D:\\BaiduNetdiskDownload\\AIGC\\3dgs-studio\\outputs\\20261228\\sandrone_anime_pilot_glb\\node_modules\\puppeteer-core\\lib\\esm\\puppeteer\\puppeteer-core.js";
-const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+import { createRequire } from "node:module";
+const projectRequire = createRequire(path.resolve("package.json"));
+const CHROME_PATH = process.env.CHROME_PATH || (process.platform === "win32"
+    ? "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    : process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
 
 const ASPECT_PRESETS = {
     "9:16": { width: 1080, height: 1920, farScale: 1.12, closeFar: 1.82, tile: "6x1", thumbW: 360, thumbH: 640 },
@@ -176,8 +179,9 @@ async function main() {
     fs.mkdirSync(path.dirname(args.out), { recursive: true });
     fs.mkdirSync(path.dirname(args.qaStrip), { recursive: true });
 
-    const puppeteerMod = await import(pathToFileURL(PUPPETEER_PATH).href);
-    const puppeteer = puppeteerMod.default;
+    const entry = process.env.PUPPETEER_PATH || projectRequire.resolve("puppeteer-core");
+    const puppeteerMod = await import(pathToFileURL(entry).href);
+    const puppeteer = puppeteerMod.default?.default ?? puppeteerMod.default ?? puppeteerMod;
     const totalFrames = Math.round(args.duration * args.fps);
 
     const browser = await puppeteer.launch({

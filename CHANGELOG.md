@@ -2,6 +2,13 @@
 
 All notable changes to `anime-pilot-character-skills` will be documented in this file.
 
+## [v1.1.0] - 2026-12-30
+
+- 新增总控和七项注册表，整合互动房间、动作 IK、衣物接触、验收与版本交付。
+- 保留原有角色查看与视频技能。录制器改为读取工作目录依赖或环境变量，旧机器需检查 puppeteer-core 和 CHROME_PATH。
+- 新增安装冲突保护、升级备份、隔离安装测试、跨项目迁移指南与历史审计复算。
+- 不包含运行中的游戏、角色或场景资产。项目版本号和技能发布标签分别管理。
+
 ## [v1.0.0] - 2026-12-28
 
 ### Added

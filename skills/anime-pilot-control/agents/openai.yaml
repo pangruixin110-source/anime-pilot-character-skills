@@ -1,0 +1,4 @@
+interface:
+  display_name: Anime Pilot · 总控与版本清单
+  short_description: 管理 Anime Pilot 互动角色项目的总控与版本清单，保留原始资源
+  default_prompt: 使用 $anime-pilot-control 处理总控与版本清单，先核对当前项目和用户目标。

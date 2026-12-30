@@ -1,0 +1,9 @@
+{
+  "viewer": "anime-pilot-character-viewer",
+  "room": "anime-pilot-interactive-rooms",
+  "action": "anime-pilot-action-ik",
+  "cloth": "anime-pilot-cloth-contact",
+  "qa": "anime-pilot-qa",
+  "video": "anime-pilot-showcase-video",
+  "release": "anime-pilot-release"
+}

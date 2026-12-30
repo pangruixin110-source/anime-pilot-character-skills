@@ -1,72 +1,64 @@
-# Anime-Pilot Character Skills
+# Anime Pilot Skills · v1.1.0
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+用一个总控管理七个专项技能，支持从人形角色展示、互动房间到动作验收和版本交付。已有项目可直接指定单项技能。保留 v1.0.0 的角色展示和视频录制入口。
 
-一套面向任意 3D 人形角色模型的 **AI Agent 双联动 Skills 工程**：支持**根据你选择的任意 3D 模型自由切换角色主体**（`.blend` / `.pmx` / `.fbx` / `.glb` / `.vrm`），自动将其接入 [`andrewtdiz/anime-pilot`](https://github.com/andrewtdiz/anime-pilot) 原生 IK 步态与布料/发丝碰撞物理引擎，生成实时 WebGL 交互展示页，并一键导出 9:16 竖屏 / 16:9 横屏 **1080p 60fps 零掉帧展示视频**。
+仓库提供 Codex 技能、四个 TypeScript 模板、录制工具和只读检查脚本。角色、场景、贴图、动作库、PilotRooms 游戏工程、浏览器测试驱动和私人测试数据均需项目自行提供。动作与碰撞技能提供实施方法，不包含完整物理引擎。
 
-> **核心特色：模型主体自由热切换（Model-Agnostic Swappable Pipeline）**
-> 本套 Skills 不绑定任何单一固定角色。只要提供任意带人形骨架的角色模型（Blender `.blend`、MMD `.pmx`、Unity/Mixamo `.fbx`、通用 `.glb` 或 `.vrm`），即可通过世界空间静息基重定向（`retarget.ts`）与动态胶囊体物理绑定（`springs.ts`），快速替换角色主体并复现同等品质的步态、表情、卡通渲染与 60fps 视频导出。
+## 安装
 
----
+使用 Python 3.10+，在终端运行以下命令。也可从 [v1.1.0 发布页](https://github.com/pangruixin110-source/anime-pilot-character-skills/releases/tag/v1.1.0) 下载源码压缩包，解压后从第三条开始。
 
-## 双 Skill 联动架构
+~~~
+git clone --branch v1.1.0 https://github.com/pangruixin110-source/anime-pilot-character-skills.git
+cd anime-pilot-character-skills
+python -X utf8 tools/install.py --check
+python -X utf8 tools/install.py
+~~~
 
-| Skill | 目录 | 职责 |
-| --- | --- | --- |
-| **`anime-pilot-character-viewer`** | [`skills/anime-pilot-character-viewer/`](./skills/anime-pilot-character-viewer/SKILL.md) | **角色交互网页构建**：自动清理并导出任意人形角色 `.glb`、提取 Lightmap/Matcap 贴图、完成 22 骨世界空间 IK 步态重定向（9 套步态 + 相位同步 + `0.45s` 三次缓动混合 + 表情指数插值）、挂载双腿裙摆碰撞与上身锁骨/肩部发丝实时胶囊体防穿模、搭建 28mm 无缝雾效舞台并暴露确定性逐帧接口。 |
-| **`anime-pilot-showcase-video`** | [`skills/anime-pilot-showcase-video/`](./skills/anime-pilot-showcase-video/SKILL.md) | **60fps 高清视频导出（与前者联动）**：通过 Puppeteer + `setManualClock`/`stepFrame` 逐帧锁步驱动网页直通 FFmpeg 编码（默认 **9:16 手机竖屏 `1080×1920`、`60fps`、56 秒、H.264 `crf=16`**，亦支持 `16:9` / `4:5` / `1:1`），自动隐藏原网页按钮，并在每次切换动作与表情时在左上角以极简小字淡入淡出标识，同时输出 6 帧抽帧核验图。 |
+默认目标为 CODEX_HOME 下的 skills，未设置时为 ~/.codex/skills。可追加 --home "<Codex 根目录>" 指定其他环境。遇到同名目录会停止。确认需要升级后使用 python -X utf8 tools/install.py --upgrade，原目录保存在安装器输出的 pilot-backup-* 路径中，其他技能保留。新会话中检查下方技能名是否可用。首次试用可先执行 python -X utf8 tools/test_install.py，在隔离目录验证安装、冲突保护及升级备份。
 
-```mermaid
-flowchart LR
-    A["任意 3D 人形角色模型<br/>(.blend / .pmx / .fbx / .glb / .vrm)"] --> B["Skill 1: anime-pilot-character-viewer"]
-    B --> C["实时 WebGL 交互展示页<br/>(IK 步态 + Springs 碰撞物理 + NoToneMapping 卡通渲染)"]
-    C -- "window.animePilotViewer<br/>setManualClock / stepFrame" --> D["Skill 2: anime-pilot-showcase-video"]
-    D --> E["9:16 / 16:9 1080p 60fps MP4<br/>(左上角淡入淡出动作与表情标识 + 6 帧 QA 核验图)"]
-```
+## 用第一个项目试跑
 
----
+在目标项目打开 Codex，直接发送下面的提示。按需替换路径、动作和测量标准。
 
-## 核心技术亮点
+> $anime-pilot-control 先只读检查当前项目的角色、房间、入口和测试条件，列出缺失资源及适用技能。不要修改模型或网页。
 
-1. **自由切换模型主体（Model-Agnostic）**
-   - 通过 `BONE_MAP` 22 根标准人形骨干映射 + 世界空间静息基重定向（`A_t = D_s · R_t`），自动兼容 Auto-Rig Pro、Genshin/Hoyo、MMD/PMX、Mixamo、VRM 等不同骨骼命名与初始 A/T-Pose 差异。
-   - 自动按角色实际骨盆高度缩放步幅接地（`pelvisScale`），避免换模型后悬空或陷地。
-2. **流畅的动作与表情过渡**
-   - 9 套 `anime-pilot` 原生 IK 步态（`Idle` / `Stroll` / `Walk` / `Trot` / `Jog` / `Run` / `Sprint` / `Jump` / `Look`）。
-   - 行走/慢跑/奔跑/冲刺切换时自动**同步左右脚相位**并采用 **`0.45s` Cubic Smoothstep** 混合；面部形态键采用指数平滑插值 + 自然眨眼。
-3. **双重防穿模布料与发丝物理**
-   - 直接基于 `anime-pilot` 原生 `Springs` 碰撞解算器扩展：
-     - **裙摆 / 燕尾**：挂载左右大腿与小腿胶囊体（`inside: legs`），奔跑时大腿真实顶开裙摆不穿模。
-     - **胸前长发**：支持多网格合并 `Relief` 胸腔深度图 + 新增 **`avoid` / `dodge()` 实时动态上身胶囊体碰撞**（覆盖锁骨/肩关节、上臂、胸骨与胸甲，带前向滑移偏置），彻底解决转头或摆臂时长发穿过裸露肩部/锁骨的问题。
-4. **二次元色彩管线与 60fps 无损感导出**
-   - 对齐 `anime-pilot` `NoToneMapping` + `SRGBColorSpace` + `PCFShadowMap` 实时地面投影 + 官方 Lightmap / Matcap 金属高光 + `BackSide` 墨线描边。
-   - 逐帧确定性步进录制（`dt = 1/60`）直通 FFmpeg，杜绝录屏卡顿与掉帧。
+> $anime-pilot-control 从当前稳定版派生新候选，优化坐下与起身的床沿接触。保留自由镜头和旧版本。实测动作并按相同机位比较，报告未覆盖的区域。
 
----
+> $anime-pilot-qa 只复查我指定的两个版本，分别报告逐帧几何结果与可见缺陷。
 
-## 目录结构
+| 类别 | 技能 | 负责范围 |
+|---|---|---|
+| 总控 | [anime-pilot-control](skills/anime-pilot-control/SKILL.md) | 选择模块、建立基线、安排复测 |
+| viewer | [anime-pilot-character-viewer](skills/anime-pilot-character-viewer/SKILL.md) | 导出、骨骼映射、材质与角色网页 |
+| room | [anime-pilot-interactive-rooms](skills/anime-pilot-interactive-rooms/SKILL.md) | 家具、镜头、门与导航 |
+| action | [anime-pilot-action-ik](skills/anime-pilot-action-ik/SKILL.md) | 动作状态、IK、抓握与坐卧 |
+| cloth | [anime-pilot-cloth-contact](skills/anime-pilot-cloth-contact/SKILL.md) | 衣物、被子与家具接触 |
+| qa | [anime-pilot-qa](skills/anime-pilot-qa/SKILL.md) | 几何检查、环视复核与回归 |
+| video | [anime-pilot-showcase-video](skills/anime-pilot-showcase-video/SKILL.md) | 兼容网页的逐帧录制与检查图 |
+| release | [anime-pilot-release](skills/anime-pilot-release/SKILL.md) | 打包、交付、备份和回退 |
 
-```text
-anime-pilot-character-skills/
-├── LICENSE                                         # MIT 开源协议
-├── README.md                                       # 项目说明（中英双语）
-├── THIRD_PARTY_NOTICES.md                          # 引用的第三方开源项目与源码清单
-├── CHANGELOG.md                                    # 版本更新日志（Git 持续维护）
-└── skills/
-    ├── anime-pilot-character-viewer/
-    │   ├── SKILL.md                                # Skill 1 主文档
-    │   └── runtime-templates/                      # 可复用 TypeScript 运行时模板
-    │       ├── player/springs.ts                   # 扩展版 anime-pilot Springs 物理引擎
-    │       ├── world/light.ts                      # anime-pilot 光照基准
-    │       ├── retarget.ts                         # 通用世界空间 IK 重定向器
-    │       └── toon_original.ts                    # NoToneMapping 卡通着色器
-    └── anime-pilot-showcase-video/
-        ├── SKILL.md                                # Skill 2 主文档
-        └── scripts/
-            └── record_anime_pilot_video.mjs        # 通用 60fps 竖屏/横屏视频导出 CLI
-```
+## 迁移到其他项目
 
----
+1. 告知总控项目根目录、实际入口、稳定版本、允许修改的文件和可用资产。明确单位、朝向、骨骼名、动作时钟及碰撞网格。按项目重测床面和家具尺寸。
+2. 从 [运行时模板](skills/anime-pilot-character-viewer/runtime-templates) 复制需要的模块到项目源码，安装 three 和构建工具。按模型配置骨骼与材质，准备兼容的步态数据。Blender 按需安装。不要把历史 stage 文件名当作新项目必备条件。
+3. 从本仓库根目录运行下列只读工具。第一条检查注册表并输出建议顺序。目录结构不符合 PilotRooms 时可能显示 default missing，此时在目标工程适配入口。第二条用于已有 V42 格式数据，目录中应存在 v41/audit.json 和 v42/audit.json，版本号可换。第三条只适用于 [PilotRooms 示例布局](skills/anime-pilot-interactive-rooms/references/pilotrooms.md)。
+
+~~~
+python -X utf8 skills/anime-pilot-control/scripts/control.py --project "<项目根目录>" action cloth qa release
+python -X utf8 skills/anime-pilot-qa/scripts/audit.py --root "<审计根目录>" --versions 41 42
+python -X utf8 skills/anime-pilot-interactive-rooms/scripts/check_rooms.py --root "<项目根目录>"
+~~~
+
+审计 JSON 的顶层是动作段映射，每段从第 0 帧连续记录七项数组。依次为帧号、状态、碰撞字典、脱鞋进度、两手的 [握持权重, 误差米]、坐姿进度、是否完整抽样。碰撞字典有 contacts，按网格记录 [顶点数, 穿透数, 近接数, 最大穿深毫米, 累计穿深毫米, 峰值位置]。仅在相交时写 hands-front。旧报告只用于复算，修改代码后请在目标项目重新执行浏览器测试。
+
+录制视频时安装 Node.js、Chrome 或 Chromium、提供 libx264 的 FFmpeg。在执行录制的工作目录安装 puppeteer-core，或设置 PUPPETEER_PATH 为模块入口的绝对路径。通过 CHROME_PATH 指定浏览器。页面需要手动时钟等接口，参数见视频技能。
+
+## 版本管理与回退
+
+发布使用语义化版本和 Git 标签。项目内的 V42 等编号独立于技能版本。团队可在项目文档中记录版本标签、提交号、资产哈希及验收报告。升级前查看 [变更记录](CHANGELOG.md)，保存本地修改。回退时先移出本次安装的同名目录，再从对应 pilot-backup-* 恢复原目录。首次安装没有备份，可移出本次新增目录。不要覆盖无关技能。
+
+维护者新增技能时同步 [注册表](skills/anime-pilot-control/registry.json)、总控路由表和本页。运行安装测试、脚本检查及受影响功能的实际测试，再更新变更记录、提交并创建带注释的版本标签。已发布标签保持不变。
 
 ## 引用与致谢（Third-Party Source Attributions）
 
@@ -84,7 +76,5 @@ anime-pilot-character-skills/
 
 ---
 
-## 开源协议与版本维护
 
-- 本项目采用 **[MIT License](./LICENSE)** 开源。
-- 采用 Git 进行长期版本管理（见 [`CHANGELOG.md`](./CHANGELOG.md)），后续将持续更新：自动骨架识别预设（VRM / Mixamo / MMD 一键适配）、更多表情与运镜模板、以及多角色同屏对比模式。
+采用 [MIT License](LICENSE)。上游许可与改编说明见 [第三方声明](THIRD_PARTY_NOTICES.md)。

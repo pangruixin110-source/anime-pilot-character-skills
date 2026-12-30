@@ -1,0 +1,4 @@
+interface:
+  display_name: Anime Pilot · 衣物与家具碰撞
+  short_description: 管理 Anime Pilot 互动角色项目的衣物与家具碰撞，保留原始资源
+  default_prompt: 使用 $anime-pilot-cloth-contact 处理衣物与家具碰撞，先核对当前项目和用户目标。

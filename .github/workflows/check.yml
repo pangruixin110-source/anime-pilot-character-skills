@@ -1,0 +1,11 @@
+name: Suite checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/test_install.py
+      - run: node --check skills/anime-pilot-showcase-video/scripts/record_anime_pilot_video.mjs
