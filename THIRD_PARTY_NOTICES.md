@@ -52,3 +52,7 @@ These tools are referenced as runtime/CLI dependencies and are not vendored in t
 - **Puppeteer / `puppeteer-core`** (https://github.com/puppeteer/puppeteer) — **Apache-2.0 License**
 - **FFmpeg** (https://ffmpeg.org/) — **LGPL / GPL** (invoked externally as a system CLI)
 - **Blender** (https://www.blender.org/) — **GPL** (invoked externally as a CLI for `.blend`/`.pmx`/`.fbx` model conversion)
+
+## Runtime dependency added in v1.2.0
+
+[three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (MIT) provides BVH construction and intersection tests. Install separately via npm. No dependency source or binary is bundled.

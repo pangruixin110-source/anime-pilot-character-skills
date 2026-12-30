@@ -1,0 +1,13 @@
+{
+  "name": "anime-pilot-runtime-examples",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.174.0",
+    "three-mesh-bvh": "0.9.2"
+  }
+}

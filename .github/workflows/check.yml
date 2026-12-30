@@ -9,3 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/test_install.py
       - run: node --check skills/anime-pilot-showcase-video/scripts/record_anime_pilot_video.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: python3 skills/anime-pilot-control/scripts/export_runtime.py .build/runtime
+      - run: node -e "import('./.build/runtime/interaction.mjs').then(m => { if (!m.attach) process.exit(1) })"

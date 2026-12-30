@@ -28,3 +28,7 @@ description: Anime Pilot 总控。用于 Modern House XR、PilotRooms 或其他 
 - 例如“手穿前裙”先用 qa 定位发生时段，再用 action 调整手部轨迹，仍有衣物形变问题才进入 cloth，最后复测。移动床铺时先 room 实测尺寸，再同步 action 锚点与 cloth 接触面。只查结果直接 qa，回退直接 release。需要交付的改动再进入 release。
 - 同一次任务共用一份候选和测试记录。交接时传递变更文件、坐标系、动作时段、尚存问题和实际测试证据。没有进展时保留最佳候选并根据失败帧切换方法。不得把抽样通过描述为全程无穿模。
 - 新增模块时在 registry.json 登记唯一类别、技能目录和执行次序，同步本表。运行检查及代表性任务验证。维护技能不主动改游戏、发布仓库或搬迁资产。
+
+## 可复用运行时
+
+[通用运行时接入指南](references/runtime.md) 与 [组合示例](examples/interaction.mjs)。使用 scripts/export_runtime.py 导出到新目录，先确认项目骨骼、姿态与床面锚点。

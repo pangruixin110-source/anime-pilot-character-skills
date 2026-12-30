@@ -1,15 +1,31 @@
-# Anime Pilot Skills · v1.1.0
+# Anime Pilot Skills · v1.2.0
 
 用一个总控管理七个专项技能，支持从人形角色展示、互动房间到动作验收和版本交付。已有项目可直接指定单项技能。保留 v1.0.0 的角色展示和视频录制入口。
 
-仓库提供 Codex 技能、四个 TypeScript 模板、录制工具和只读检查脚本。角色、场景、贴图、动作库、PilotRooms 游戏工程、浏览器测试驱动和私人测试数据均需项目自行提供。动作与碰撞技能提供实施方法，不包含完整物理引擎。
+仓库提供 Codex 技能、四个 TypeScript 模板、录制工具和只读检查脚本。角色、场景、贴图、动作库、PilotRooms 游戏工程、浏览器测试驱动和私人测试数据均需项目自行提供。新增 V42 派生的 ES 模块，可分别接入动作状态机、双骨 IK、衣物与床面接触、被子和 BVH 检测。
+
+## 在新项目中直接使用运行时
+
+[接入指南和参数表](skills/anime-pilot-control/references/runtime.md) · [组合示例](skills/anime-pilot-control/examples/interaction.mjs) · [可运行测试](tests/runtime.test.mjs)
+
+在本仓库执行以下命令，替换目标项目路径。仅使用模板时无需安装 Codex 技能。
+
+~~~sh
+npm ci --ignore-scripts
+npm test
+python -X utf8 skills/anime-pilot-control/scripts/export_runtime.py ../my-project/src/pilot
+cd ../my-project
+npm install three@0.174.0 three-mesh-bvh@0.9.2
+~~~
+
+需要为每个模型提供骨骼、衣片固定点、握持目标和姿态，为场景指定家具锚点及接触范围。宿主负责场景加载、基础动画、美术资产和 UI。运行时不是完整游戏。
 
 ## 安装
 
-使用 Python 3.10+，在终端运行以下命令。也可从 [v1.1.0 发布页](https://github.com/pangruixin110-source/anime-pilot-character-skills/releases/tag/v1.1.0) 下载源码压缩包，解压后从第三条开始。
+使用 Python 3.10+，在终端运行以下命令。也可从 [v1.2.0 发布页](https://github.com/pangruixin110-source/anime-pilot-character-skills/releases/tag/v1.2.0) 下载源码压缩包，解压后从第三条开始。
 
 ~~~
-git clone --branch v1.1.0 https://github.com/pangruixin110-source/anime-pilot-character-skills.git
+git clone --branch v1.2.0 https://github.com/pangruixin110-source/anime-pilot-character-skills.git
 cd anime-pilot-character-skills
 python -X utf8 tools/install.py --check
 python -X utf8 tools/install.py
