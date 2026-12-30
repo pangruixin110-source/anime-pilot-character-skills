@@ -84,3 +84,7 @@ Copy the four bundled runtime-templates/ modules into your own project. Supply t
 ## Next Step: Export Showcase Video
 
 Once the live viewer passes visual QA, invoke the companion skill **`anime-pilot-showcase-video`** (`../anime-pilot-showcase-video/SKILL.md`) pointing at the running viewer URL (`http://127.0.0.1:<PORT>/`) to export a 9:16 1080p 60fps (or 16:9 / 4:5 / 1:1) showcase MP4 with smooth fade-in/fade-out action and expression badges.
+
+## V72 通用渲染模板
+
+[卡通光照适配器](runtime-templates/toon-light.mjs) 可把方向光、间接光和昼夜过渡连接到已有 Anime Pilot 着色器。按 [接入指南](../anime-pilot-control/references/render.md) 对自定义角色实现 onActor，核对材质匹配数及释放后的恢复。

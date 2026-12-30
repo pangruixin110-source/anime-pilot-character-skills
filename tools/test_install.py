@@ -20,4 +20,5 @@ with tempfile.TemporaryDirectory() as tmp:
     export=[sys.executable,str(control/"scripts/export_runtime.py"),str(target/"runtime")]
     subprocess.run(export,check=True)
     assert subprocess.run(export,capture_output=True).returncode!=0
-    assert len(list((target/"runtime").glob("*.mjs")))==5
+    assert len(list((target/"runtime").glob("*.mjs")))==14
+    assert (target/"runtime/render.mjs").exists()

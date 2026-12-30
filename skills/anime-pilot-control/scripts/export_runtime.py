@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[2]
 control = root / "anime-pilot-control"
 entry = (control / "examples/interaction.mjs").read_text(encoding="utf8")
 files = {}
-for skill, names in {"action-ik": ["actions"], "cloth-contact": ["cloth", "quilt"], "qa": ["contact"]}.items():
+for skill, names in {"action-ik": ["actions"], "cloth-contact": ["cloth", "quilt"], "qa": ["contact","benchmark"], "character-viewer": ["toon-light"], "interactive-rooms": ["assets","landscape","probes","reflection","sky","render"]}.items():
     for name in names:
         rel = f"anime-pilot-{skill}/runtime-templates/{name}.mjs"
         files[name + ".mjs"] = (root / rel).read_text(encoding="utf8")
@@ -17,6 +17,9 @@ for skill, names in {"action-ik": ["actions"], "cloth-contact": ["cloth", "quilt
 if "../../" in entry:
     parser.error("Unexpected relative dependency in interaction.mjs")
 files["interaction.mjs"] = entry
+files["demo.mjs"] = (control / "examples/demo.mjs").read_text("utf8")
+files["index.html"] = (control / "examples/index.html").read_text("utf8")
+files["RENDER.md"] = (control / "references/render.md").read_text("utf8")
 files["LICENSE"] = (control / "LICENSE").read_text(encoding="utf8")
 if target.exists():
     parser.error("Choose a new output directory to preserve any local changes")

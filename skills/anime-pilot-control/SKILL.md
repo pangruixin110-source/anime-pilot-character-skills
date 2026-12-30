@@ -39,3 +39,7 @@ description: 适用于 Anime Pilot 的环境升级、首屏性能与版本验收
 ## 可复用运行时
 
 [通用运行时接入指南](references/runtime.md) 与 [组合示例](examples/interaction.mjs)。使用 scripts/export_runtime.py 导出到新目录，先确认项目骨骼、姿态与床面锚点。
+
+## V72 通用渲染模板
+
+跨项目复用渲染时先读 [V72 接入指南](references/render.md)，再调用 scripts/export_runtime.py 导出。入口为 render.mjs，保留原有 interaction.mjs。可用庭院、展厅两套程序化场景先验收依赖，再替换真实模型与资源。

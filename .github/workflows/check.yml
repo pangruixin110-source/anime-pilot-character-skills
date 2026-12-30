@@ -17,3 +17,4 @@ jobs:
       - run: npm test
       - run: python3 skills/anime-pilot-control/scripts/export_runtime.py .build/runtime
       - run: node -e "import('./.build/runtime/interaction.mjs').then(m => { if (!m.attach) process.exit(1) })"
+      - run: node -e "import('./.build/runtime/render.mjs').then(m => { if (!m.createRender) process.exit(1) })"

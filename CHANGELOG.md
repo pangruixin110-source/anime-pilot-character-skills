@@ -2,6 +2,12 @@
 
 All notable changes to `anime-pilot-character-skills` will be documented in this file.
 
+## [v1.4.0]
+
+- V72 实时渲染模块支持可配置 PBR、HDRI、三时段 GI 与 AO、窗光、卡通角色受光、动态反射、地形、草地、实例树和远景图集。
+- 新旧模块可一起导出。提供双场景浏览器示例、帧率采集和释放回归测试。保留已有交互 API 与目标目录保护。
+- 不含原游戏模型、贴图、烘焙数据或浏览器依赖。安装与接入见 README。
+
 ## [v1.3.0]
 
 - 总控、互动房间、QA、交付增加住宅环境和性能工作流，覆盖 V69 至 V72 的 HDRI、地形、植被、散射、着色器与反射调度。

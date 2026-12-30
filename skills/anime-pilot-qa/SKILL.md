@@ -22,3 +22,7 @@ description: 适用于 Anime Pilot 的冷启动、WebGL、同机位对比和不�
 ## 可复用运行时
 
 使用 [网格检测与环视相机](runtime-templates/contact.mjs) 测量当前几何。留存审计脚本单独读取历史数据。 参见[组合与测试](../anime-pilot-control/references/runtime.md)。
+
+## V72 通用渲染模板
+
+使用 [采样模块](runtime-templates/benchmark.mjs) 测相同机位，记录 readback 模式、P95 与完整反射周期。控制台报错、空白帧或场景缺失时废弃本轮数据。示例测试方法见 [接入指南](../anime-pilot-control/references/render.md)。

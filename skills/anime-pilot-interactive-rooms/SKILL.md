@@ -26,3 +26,7 @@ description: 适用于 Anime Pilot 的远景植被、HDRI、自然光散射和�
 
 ## 交付
 先检查候选版本，再更新本地发布目录。浏览器实测在线与离线入口，按改动验证动作、通路和画面。提供可点击链接、实测截图和未验证项。仅在用户要求时对外发布。
+
+## V72 通用渲染模板
+
+[渲染入口](runtime-templates/render.mjs) 统一装配 PBR、HDRI、GI、AO、窗光、反射、散射和植被。通过总控导出所有依赖模块。按 [参数说明](../anime-pilot-control/references/render.md) 传场景、几何、材质分类和光照数据。不要写死网格名、房间或角色坐标。

@@ -1,8 +1,24 @@
-# Anime Pilot Skills · v1.3.0
+# Anime Pilot Skills · v1.4.0
 
 用一个总控管理七个专项技能，支持从人形角色展示、互动房间到动作验收和版本交付。已有项目可直接指定单项技能。保留 v1.0.0 的角色展示和视频录制入口。
 
 仓库提供 Codex 技能、四个 TypeScript 模板、录制工具和只读检查脚本。角色、场景、贴图、动作库、PilotRooms 游戏工程、浏览器测试驱动和私人测试数据均需项目自行提供。新增 V42 派生的 ES 模块，可分别接入动作状态机、双骨 IK、衣物与床面接触、被子和 BVH 检测。
+
+## 直接试用 V72 渲染模块
+
+[下载独立模板](https://github.com/pangruixin110-source/anime-pilot-character-skills/releases/download/v1.4.0/anime-pilot-runtime-v1.4.0.zip) · [接入自己的模型与场景](skills/anime-pilot-control/references/render.md) · [双场景示例](skills/anime-pilot-control/examples/demo.mjs)
+
+压缩包含 pilot 目录。解压后在其父目录安装依赖并启动本地服务。也可以在仓库根目录运行以下命令，从源码直接导出并试用。
+
+~~~sh
+npm ci --ignore-scripts
+python -X utf8 skills/anime-pilot-control/scripts/export_runtime.py pilot
+python -m http.server 8080 --bind 127.0.0.1
+~~~
+
+访问 [演示页面](http://127.0.0.1:8080/pilot/index.html)。示例使用程序化庭院、展厅和两种简化角色，不需要游戏资产。导出到已有项目请使用新目录，示例 import map 要按 node_modules 位置调整。游戏版本 V72 与技能版本 v1.4.0 独立编号。
+
+测试使用 Node 22+ 执行 npm test。浏览器回归可在导出 pilot 后，安装 puppeteer-core 并将 CHROME 环境变量设为 Chrome 可执行文件路径，再运行 node tests/browser.mjs。驱动仅监听本机，结果写入当前目录的 scene-0、scene-1 前缀文件。测试用同步像素回读检查渲染路径，两组演示的性能不能代表生产项目。
 
 ## V72 环境优化与性能验收
 
@@ -26,10 +42,10 @@ npm install three@0.174.0 three-mesh-bvh@0.9.2
 
 ## 安装
 
-使用 Python 3.10+，在终端运行以下命令。也可从 [v1.2.0 发布页](https://github.com/pangruixin110-source/anime-pilot-character-skills/releases/tag/v1.2.0) 下载源码压缩包，解压后从第三条开始。
+使用 Python 3.10+，在终端运行以下命令。也可从 [v1.4.0 发布页](https://github.com/pangruixin110-source/anime-pilot-character-skills/releases/tag/v1.4.0) 下载源码压缩包，解压后从第三条开始。
 
 ~~~
-git clone --branch v1.2.0 https://github.com/pangruixin110-source/anime-pilot-character-skills.git
+git clone --branch v1.4.0 https://github.com/pangruixin110-source/anime-pilot-character-skills.git
 cd anime-pilot-character-skills
 python -X utf8 tools/install.py --check
 python -X utf8 tools/install.py

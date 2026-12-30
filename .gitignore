@@ -13,3 +13,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 pilot-backup-*/
+
+/pilot/
+/scene-*.jpg
+/scene-*.json
